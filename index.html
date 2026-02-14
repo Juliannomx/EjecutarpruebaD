@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Para mi bella Nissie ❤️</title>
+    <style>
+        body {
+            background-color: #ffe5ec;
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            padding: 20px;
+            z-index: 10;
+        }
+
+        img { 
+            width: 220px; 
+            height: 220px; 
+            object-fit: cover; 
+            border-radius: 50%; 
+            border: 5px solid #ff477e; 
+            margin-bottom: 20px;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 { color: #ff0a54; font-size: 1.6em; margin-bottom: 30px; min-height: 60px; transition: all 0.3s; }
+
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            width: 100%;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.2s ease;
+        }
+
+        #si { background-color: #ff477e; color: white; min-width: 150px; z-index: 100; }
+        #no { background-color: #fb6f92; color: white; width: 150px; }
+
+        /* Estilos para los corazones animados */
+        .corazon {
+            position: absolute;
+            color: #ff477e;
+            font-size: 20px;
+            pointer-events: none;
+            z-index: 999;
+            animation: flotar 3s linear forwards;
+        }
+
+        @keyframes flotar {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="main-container">
+        <img id="img-dinamica" src="Inicial.jpg">
+        <h1 id="pregunta">¿Quieres ser mi San Valentín? ❤️</h1>
+        
+        <div class="btn-group">
+            <button id="si" onclick="aceptar()">¡Obvio! 😍</button>
+            <button id="no" onclick="rechazar()">Noo 🥺</button>
+        </div>
+    </div>
+
+    <script>
+        let intentos = 0;
+        
+        const fotos = ["quede.jpg", "neta.jpg", "patria.jpg", "pofavo.jpg", "andele.jpg", "bbsita.jpg"];
+        const frases = [
+            "Quedé 🤔",
+            "Neta nooo? 🧐",
+            "Hazlo por tu país... 😅",
+            "Añeñe pofavoooo 🥺",
+            "¡Ándele pues eh! 😤",
+            "Ya bbsita di que siiiiii ❤️"
+        ];
+
+        function rechazar() {
+            const btnSi = document.getElementById('si');
+            const btnNo = document.getElementById('no');
+            const texto = document.getElementById('pregunta');
+            const imagen = document.getElementById('img-dinamica');
+            
+            intentos++;
+            
+            btnNo.style.position = "absolute";
+            const x = Math.random() * (window.innerWidth - btnNo.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btnNo.offsetHeight);
+            btnNo.style.left = x + "px";
+            btnNo.style.top = y + "px";
+
+            if (intentos <= frases.length) {
+                texto.innerText = frases[intentos - 1];
+                if(fotos[intentos - 1]) imagen.src = fotos[intentos - 1];
+            }
+
+            let currentSize = parseFloat(window.getComputedStyle(btnSi).fontSize);
+            btnSi.style.fontSize = (currentSize + 15) + "px";
+            btnSi.style.padding = (parseFloat(window.getComputedStyle(btnSi).padding) + 5) + "px";
+        }
+
+        function crearCorazon() {
+            const corazon = document.createElement("div");
+            corazon.classList.add("corazon");
+            corazon.innerHTML = "❤️";
+            corazon.style.left = Math.random() * 100 + "vw";
+            corazon.style.animationDuration = (Math.random() * 2 + 2) + "s";
+            document.body.appendChild(corazon);
+            setTimeout(() => corazon.remove(), 3000);
+        }
+
+        function aceptar() {
+            // Iniciar lluvia de corazones
+            setInterval(crearCorazon, 150);
+
+            document.getElementById('main-container').innerHTML = `
+                <img src="nosotros.jpg">
+                <h1 style="color: #ff0a54">¡GRAN ELECCIÓN CIELOOO! 😍</h1>
+                <p style="font-size: 1.2em; color: #555; line-height: 1.5; padding: 0 10px;">
+                    Amor, quisiera que la distancia no fuera parte de este día pero nos amamos tanto que la distancia es lo de menos. 
+                    No necesita ser 14 de febrero para ser buen novio, porque te amo los otros 364 días también. <br><br>
+                    <strong>¡TE AMO PRINCESA!</strong>
+                </p>
+            `;
+        }
+    </script>
+</body>
+</html>
